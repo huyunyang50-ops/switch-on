@@ -74,12 +74,21 @@
       text-transform: uppercase;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--red);
-      border-radius: 2px;
-      transform: rotate(45deg);
+    .brand-logo {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border-radius: 4px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .brand-logo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .pill-tag {
@@ -344,7 +353,13 @@
     <header class="header">
       <div class="brand-row">
         <div class="brand-badge">
-          <span class="brand-dot"></span>
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1.5" y="1.5" width="29" height="29" rx="2" stroke="#1B245B" stroke-width="2.5"/>
+              <path d="M16 6L6.5 25H12.2L16 17.2L19.8 25H25.5L16 6Z" fill="#1B245B"/>
+              <path d="M16 19.5L13.5 25H18.5L16 19.5Z" fill="#EB1F26"/>
+            </svg>
+          </span>
           <span>Alliance Bank · SavePlus</span>
         </div>
         <span class="pill-tag">30-Sec Quiz</span>
@@ -401,7 +416,7 @@
 
         <div id="res-benefits" class="benefit-list"></div>
 
-        <a id="res-cta" class="btn-primary" href="https://www.alliancebank.com.my/personal/banking/savings-account/saveplus-account.aspx" target="_blank" rel="noopener">
+        <a id="res-cta" class="btn-primary" href="https://www.alliancebank.com.my/" target="_blank" rel="noopener">
           Switch On with RM20 &rarr;
         </a>
 
@@ -505,7 +520,7 @@
       `).join('');
 
       document.getElementById('res-cta').href =
-        "https://www.alliancebank.com.my/personal/banking/savings-account/saveplus-account.aspx?utm_source=quiz&utm_medium=qr&utm_campaign=saveplus_switchon&utm_content=" + data.utm;
+        "https://www.alliancebank.com.my/?utm_source=quiz&utm_medium=qr&utm_campaign=saveplus_switchon&utm_content=" + data.utm;
 
       document.getElementById('screen-quiz').classList.remove('active');
       document.getElementById('screen-result').classList.add('active');
