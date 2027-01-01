@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Switch On | Find Your Banking Switch — Alliance SavePlus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1B245B;
+      --navy-dark: #12183F;
+      --red: #EB1F26;
+      --red-hover: #D11920;
+      --bg: #F4F6FA;
+      --card: #FFFFFF;
+      --text: #1E2433;
+      --muted: #647087;
+      --border: #E2E7F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 32px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 14px 40px rgba(27, 36, 91, 0.10);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* Top Header */
+    .header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #FFFFFF;
+      padding: 22px 20px 24px;
+      position: relative;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--red);
+      border-radius: 2px;
+      transform: rotate(45deg);
+    }
+
+    .pill-tag {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .header h1 span {
+      color: #FF6B70;
+    }
+
+    .header p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* Body Content */
+    .content {
+      padding: 20px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    /* Option Cards with Toggle Switch */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 14px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .option-card:hover {
+      border-color: #B9C4DA;
+    }
+
+    .option-card.selected {
+      border-color: var(--red);
+      background: #FFF7F7;
+      box-shadow: 0 6px 18px rgba(235, 31, 38, 0.10);
+    }
+
+    .option-text h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .option-text p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Toggle Switch UI */
+    .toggle {
+      flex-shrink: 0;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: #D5DCE8;
+      position: relative;
+      transition: background 0.22s ease;
+    }
+
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      transition: transform 0.22s ease;
+    }
+
+    .option-card.selected .toggle {
+      background: var(--red);
+    }
+
+    .option-card.selected .toggle::after {
+      transform: translateX(20px);
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      background: var(--red);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 15px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      background: #CBD3E1;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 12px 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #F4F6FA;
+    }
+
+    /* Result Screen */
+    .result-badge {
+      display: inline-block;
+      background: #EEF2FF;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+
+    .result-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .result-rec {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+
+    .benefit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .benefit-item {
+      background: #F8FAFD;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .benefit-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .benefit-item span {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Trust Footer */
+    .trust-strip {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .trust-strip strong {
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="header">
+      <div class="brand-row">
+        <div class="brand-badge">
+          <span class="brand-dot"></span>
+          <span>Alliance Bank · SavePlus</span>
+        </div>
+        <span class="pill-tag">30-Sec Quiz</span>
+      </div>
+      <h1>Buy back your <span>time</span>.</h1>
+      <p>Tap 1 switch below to get your personalised RM20 digital setup path — zero personal data required.</p>
+    </header>
+
+    <div class="content">
+      <!-- SCREEN 1: QUIZ -->
+      <section id="screen-quiz" class="screen active">
+        <div class="step-label">What's stealing your time & holding your savings back?</div>
+
+        <div class="option-list">
+          <button type="button" class="option-card" data-key="switcher" onclick="selectOption('switcher', this)">
+            <div class="option-text">
+              <h3>A. Branch Queues &amp; Clunky Legacy App</h3>
+              <p>Frustrated Switchers: Tired of taking annual leave just to queue at a branch.</p>
+            </div>
+            <div class="toggle" aria-hidden="true"></div>
+          </button>
+
+          <button type="button" class="option-card" data-key="offhour" onclick="selectOption('offhour', this)">
+            <div class="option-text">
+              <h3>B. Off-Duty After 4:00 PM Branch Cut-Off</h3>
+              <p>Off-Hour Openers: Irregular flight or shift hours clash with 9:30 AM–4:00 PM bank hours.</p>
+            </div>
+            <div class="toggle" aria-hidden="true"></div>
+          </button>
+
+          <button type="button" class="option-card" data-key="goalbased" onclick="selectOption('goalbased', this)">
+            <div class="option-text">
+              <h3>C. Mixed Gig Earnings &amp; RM250+ Barriers</h3>
+              <p>Goal-Based Openers: Want a clean RM20 2nd savings pot without RM250–RM1,000 lock-in.</p>
+            </div>
+            <div class="toggle" aria-hidden="true"></div>
+          </button>
+        </div>
+
+        <button type="button" id="btn-see-result" class="btn-primary" disabled onclick="showResult()">
+          Save Time. Switch On &rarr;
+        </button>
+
+        <div class="trust-strip">
+          <strong>Zero login · PDPA Safe</strong> · PIDM protected up to RM250,000 per depositor · 1M+ DuitNow QR stores
+        </div>
+      </section>
+
+      <!-- SCREEN 2: PERSONALISED RESULT -->
+      <section id="screen-result" class="screen">
+        <span id="res-badge" class="result-badge">Your Personalised Switch</span>
+        <h2 id="res-title" class="result-title"></h2>
+        <div id="res-rec" class="result-rec"></div>
+
+        <div id="res-benefits" class="benefit-list"></div>
+
+        <a id="res-cta" class="btn-primary" href="https://www.alliancebank.com.my/personal/banking/savings-account/saveplus-account.aspx" target="_blank" rel="noopener">
+          Switch On with RM20 &rarr;
+        </a>
+
+        <button type="button" class="btn-secondary" onclick="retakeQuiz()">
+          &larr; Try Another Switch
+        </button>
+
+        <div class="trust-strip">
+          <strong>Transparent Disclosures:</strong> 0% (RM0–RM20k), 0.95%–2.75% p.a. (&gt;RM20k, eff. 15 Jul 2025) · RM10k MAB fee waiver · PIDM up to RM250,000 · Subject to scheduled maintenance windows · T&amp;Cs apply.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let selectedKey = null;
+
+    const results = {
+      switcher: {
+        badge: "Frustrated Switchers · Seamless eKYC",
+        title: "Done Taking Leave Just to Queue? Switch On.",
+        rec: "Recommended: Alliance SavePlus Account via allianceonline",
+        benefits: [
+          {
+            title: "1. Paperless MyKad eKYC — Zero Branch Queues",
+            desc: "Skip taking annual leave. Open or switch online via the allianceonline app with your MyKad and existing local CASA/-i."
+          },
+          {
+            title: "2. Start with RM20 via DuitNow (Zero Missions)",
+            desc: "No RM1,500 monthly payroll hoops or complex 3-task checklists. Activate effortlessly with RM20 via DuitNow."
+          },
+          {
+            title: "3. Bank-Grade Trust & Transparent Tiers",
+            desc: "Protected by PIDM up to RM250,000, one-click payment kill-switch, RM10k MAB fee waiver, and clear 0%–2.75% p.a. tiers."
+          }
+        ],
+        utm: "switcher"
+      },
+      offhour: {
+        badge: "Off-Hour Openers · Beyond 4:00 PM",
+        title: "Banks Close at 4 PM. Your Flights Don't.",
+        rec: "Recommended: SavePlus / SavePlus Account-i (Shariah-Compliant)",
+        benefits: [
+          {
+            title: "1. Open Online Beyond Branch Hours",
+            desc: "Apply on your own schedule after landing or off-shift via allianceonline (subject to scheduled maintenance windows)."
+          },
+          {
+            title: "2. Activate with Just RM20 via DuitNow",
+            desc: "Save RM980 upfront compared to the RM1,000 physical branch opening deposit — debit card mailed directly to you."
+          },
+          {
+            title: "3. Protected Against Online Scams",
+            desc: "Equipped with a one-click payment kill-switch and PIDM protection up to RM250,000 per depositor."
+          }
+        ],
+        utm: "offhour"
+      },
+      goalbased: {
+        badge: "Goal-Based Openers · RM20 2nd Account",
+        title: "Keep Your Daily Gig Earnings Separate.",
+        rec: "Recommended: SavePlus 2nd Savings Pot via allianceonline",
+        benefits: [
+          {
+            title: "1. Start Your 2nd Account with Just RM20",
+            desc: "No RM250 incumbent or RM1,000 branch deposit lock-in. Ring-fence daily delivery/gig earnings instantly via DuitNow."
+          },
+          {
+            title: "2. Instant Liquidity at 1M+ DuitNow QR Stores",
+            desc: "Keep cash accessible for petrol or bike maintenance instead of locking funds into rigid 12-month Fixed Deposits."
+          },
+          {
+            title: "3. Low Friction & Full Protection",
+            desc: "PIDM protected up to RM250,000, one-click kill-switch, and transparent 0%–2.75% p.a. tiered rates."
+          }
+        ],
+        utm: "goalbased"
+      }
+    };
+
+    function selectOption(key, el) {
+      selectedKey = key;
+      document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('btn-see-result').disabled = false;
+    }
+
+    function showResult() {
+      if (!selectedKey) return;
+      const data = results[selectedKey];
+      document.getElementById('res-badge').textContent = data.badge;
+      document.getElementById('res-title').textContent = data.title;
+      document.getElementById('res-rec').textContent = data.rec;
+
+      const listEl = document.getElementById('res-benefits');
+      listEl.innerHTML = data.benefits.map(b => `
+        <div class="benefit-item">
+          <strong>${b.title}</strong>
+          <span>${b.desc}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('res-cta').href =
+        "https://www.alliancebank.com.my/personal/banking/savings-account/saveplus-account.aspx?utm_source=quiz&utm_medium=qr&utm_campaign=saveplus_switchon&utm_content=" + data.utm;
+
+      document.getElementById('screen-quiz').classList.remove('active');
+      document.getElementById('screen-result').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retakeQuiz() {
+      document.getElementById('screen-result').classList.remove('active');
+      document.getElementById('screen-quiz').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
