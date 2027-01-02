@@ -6,527 +6,659 @@
   <title>Switch On | Find Your Banking Switch — Alliance SavePlus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #1B245B;
-      --navy-dark: #12183F;
+      --navy: #141E46;
+      --navy-dark: #0D1536;
       --red: #EB1F26;
-      --red-hover: #D11920;
+      --red-hover: #D0171E;
       --bg: #F4F6FA;
       --card: #FFFFFF;
-      --text: #1E2433;
-      --muted: #647087;
-      --border: #E2E7F0;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #16A34A;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background: linear-gradient(160deg, #EEF2F9 0%, #E2E8F5 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding: 16px 12px 32px;
+      align-items: center;
+      padding: 14px;
     }
 
     .app-shell {
       width: 100%;
-      max-width: 430px;
+      max-width: 420px;
       background: var(--card);
-      border-radius: 24px;
-      box-shadow: 0 14px 40px rgba(27, 36, 91, 0.10);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(20, 30, 70, 0.14);
       overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    /* Top Header */
-    .header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
-      color: #FFFFFF;
-      padding: 22px 20px 24px;
       position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
-    .brand-row {
+    /* Top Brand Bar */
+    .brand-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .brand-logo {
-      width: 26px;
-      height: 26px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      padding: 16px 20px;
       background: #FFFFFF;
-      border-radius: 6px;
-      padding: 2px;
-      flex-shrink: 0;
+      border-bottom: 1px solid #F1F5F9;
     }
-    .brand-logo svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-
-    .pill-tag {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
+    .brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      color: var(--navy);
+    }
+    .quiz-pill {
       font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #EEF2FF;
+      padding: 5px 10px;
       border-radius: 999px;
     }
 
-    .header h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 22px;
-      line-height: 1.25;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .header h1 span {
-      color: #FF6B70;
-    }
-
-    .header p {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.84);
-    }
-
-    /* Body Content */
-    .content {
-      padding: 20px;
-    }
-
+    /* Screens */
     .screen {
       display: none;
-      animation: fadeUp 0.28s ease;
+      padding: 22px 20px 24px;
+      animation: fadeUp 0.35s ease;
     }
-
-    .screen.active {
-      display: block;
-    }
+    .screen.active { display: block; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .step-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 12px;
+    /* Screen 1: Welcome */
+    .welcome-hero {
+      text-align: center;
+      position: relative;
+    }
+    .welcome-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .welcome-title span { color: var(--red); }
+    .welcome-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 18px;
     }
 
-    /* Option Cards with Toggle Switch */
-    .option-list {
+    .mascot-stage {
+      background: linear-gradient(180deg, #F8FAFF 0%, #EEF3FC 100%);
+      border: 1.5px solid #E2E8F0;
+      border-radius: 22px;
+      padding: 18px 14px 16px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .persona-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .persona-chip {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      box-shadow: 0 4px 10px rgba(20, 30, 70, 0.04);
+    }
+    .persona-emoji {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .p-office { background: #E0E7FF; }
+    .p-batik { background: #CCFBF1; border: 1.5px solid #0D9488; }
+    .p-grab { background: #DCFCE7; border: 1.5px solid #16A34A; }
+
+    .mascot-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .penguin-img {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(20, 30, 70, 0.16));
+      animation: floaty 2.8s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .demo-switch {
+      background: var(--red);
+      color: #FFF;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      padding: 8px 10px 8px 16px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 18px rgba(235, 31, 38, 0.28);
+    }
+    .demo-knob {
+      width: 24px;
+      height: 24px;
+      background: #FFF;
+      border-radius: 50%;
+      display: inline-block;
     }
 
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .trust-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #F1F5F9;
+      padding: 5px 9px;
+      border-radius: 8px;
+    }
+
+    /* Progress Bar (Screen 2) */
+    .progress-wrap {
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .progress-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--red));
+      border-radius: 999px;
+    }
+
+    .q-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    /* Option Cards */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 16px;
+    }
     .option-card {
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 14px;
-      background: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 13px 14px;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      background: #FFFFFF;
       cursor: pointer;
       transition: all 0.2s ease;
-      text-align: left;
-      width: 100%;
     }
-
-    .option-card:hover {
-      border-color: #B9C4DA;
-    }
-
+    .option-card:hover { border-color: #CBD5E1; }
     .option-card.selected {
       border-color: var(--red);
-      background: #FFF7F7;
-      box-shadow: 0 6px 18px rgba(235, 31, 38, 0.10);
+      background: #FFF5F5;
+      box-shadow: 0 6px 16px rgba(235, 31, 38, 0.1);
     }
-
-    .option-text h3 {
-      font-size: 14.5px;
+    .opt-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .opt-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+    .opt-text-title {
       font-weight: 700;
+      font-size: 13.5px;
       color: var(--navy);
-      margin-bottom: 4px;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+    .opt-text-sub {
+      font-size: 11.5px;
+      color: var(--muted);
       line-height: 1.3;
     }
 
-    .option-text p {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    /* Toggle Switch UI */
+    /* Toggle Switch */
     .toggle {
-      flex-shrink: 0;
-      width: 48px;
-      height: 28px;
+      width: 46px;
+      height: 26px;
+      background: #CBD5E1;
       border-radius: 999px;
-      background: #D5DCE8;
       position: relative;
+      flex-shrink: 0;
       transition: background 0.22s ease;
     }
-
     .toggle::after {
       content: "";
       position: absolute;
       top: 3px;
       left: 3px;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
+      background: #FFF;
       border-radius: 50%;
-      background: #FFFFFF;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.18);
       transition: transform 0.22s ease;
     }
+    .option-card.selected .toggle { background: var(--red); }
+    .option-card.selected .toggle::after { transform: translateX(20px); }
 
-    .option-card.selected .toggle {
-      background: var(--red);
+    /* Screen 3: Result */
+    .match-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .match-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--navy);
+    }
+    .penguin-mini {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+    .result-box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .res-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--navy);
+      background: #E0E7FF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .res-product {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .res-headline {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .benefit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .benefit-list li {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #334155;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .check {
+      color: var(--green);
+      font-weight: 800;
+      flex-shrink: 0;
     }
 
-    .option-card.selected .toggle::after {
-      transform: translateX(20px);
-    }
-
-    /* Primary Button */
+    /* Buttons */
     .btn-primary {
       width: 100%;
       border: none;
       border-radius: 999px;
-      background: var(--red);
-      color: #FFFFFF;
+      padding: 14px 20px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 15px 20px;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #FFFFFF;
+      background: var(--red);
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(235, 31, 38, 0.28);
       transition: all 0.2s ease;
       display: inline-flex;
-      align-items: center;
       justify-content: center;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
       text-decoration: none;
     }
-
-    .btn-primary:hover {
-      background: var(--red-hover);
-      transform: translateY(-1px);
-    }
-
+    .btn-primary:hover { background: var(--red-hover); transform: translateY(-1px); }
     .btn-primary:disabled {
-      background: #CBD3E1;
+      background: #CBD5E1;
+      box-shadow: none;
       cursor: not-allowed;
       transform: none;
     }
-
     .btn-secondary {
       width: 100%;
+      margin-top: 10px;
       border: 1.5px solid var(--border);
       border-radius: 999px;
+      padding: 11px 18px;
       background: #FFFFFF;
-      color: var(--navy);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 12px 16px;
-      cursor: pointer;
-      margin-top: 10px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      background: #F4F6FA;
-    }
-
-    /* Result Screen */
-    .result-badge {
-      display: inline-block;
-      background: #EEF2FF;
-      color: var(--navy);
-      font-size: 11px;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 10px;
-    }
-
-    .result-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
-
-    .result-rec {
       font-size: 13px;
-      font-weight: 600;
-      color: var(--red);
-      margin-bottom: 16px;
-    }
-
-    .benefit-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .benefit-item {
-      background: #F8FAFD;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .benefit-item strong {
-      display: block;
-      font-size: 13.5px;
       color: var(--navy);
-      margin-bottom: 3px;
+      cursor: pointer;
     }
-
-    .benefit-item span {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    /* Trust Footer */
-    .trust-strip {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+    .micro-note {
+      text-align: center;
       font-size: 11px;
       color: var(--muted);
-      line-height: 1.5;
-      text-align: center;
+      margin-bottom: 12px;
     }
 
-    .trust-strip strong {
-      color: var(--navy);
+    /* Footer */
+    .footer-bar {
+      background: var(--navy);
+      color: #CBD5E1;
+      font-size: 10px;
+      line-height: 1.45;
+      text-align: center;
+      padding: 11px 16px;
     }
+    .footer-bar strong { color: #FFFFFF; }
   </style>
 </head>
 <body>
-  <main class="app-shell">
-    <header class="header">
-      <div class="brand-row">
-        <div class="brand-badge">
-          <span class="brand-logo" aria-hidden="true">
-            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAh7ElEQVR42u1dZ3hU1dZ+1z5negoJHTUU6QRBiii2oKCCXUxQUZoYihWkqXAzQRSxfYrlShSFq1iSawMLIJBcLuJFiFJDr1FCgJA6/Zy9vh8zgyECEiSZJMx6nnkmmXbO3vvdq++1gDCFKUxhClOYwhSmMIUpTGE6r4iZKTwL5+fCK5mZmWrgbxGekfNw1zNzNDMbz+e5UM/HxSciMHPvtHmfPbl7+/48Zn5v2bJle/v161cc3h51e/FF4NH60JGC93v3eZw7dEny7tl/8GNmrh9477zSCc432cdEJAEYn548t9+OnYX6sSJFmTFz/u0A+gfeCwOgrlJGRoaZmS8b+8TLSSt/2n5hRISEzWzFkqUbrG/N+XIyM7dISkqi84kLnBcDDch9ZmZl667tafcOfmnYsWNeqKoQIAmfpsvGsVbxTtrEjy7r2u4BZhAzg4g4rATWkcXPzT16IYCExx99p+exfE0YbYrUdQkwYDKYRO7BAvnSK/9K8kneXlRa8AUR5TCzCIiFsAiotQMUgpOT5xguvLC++trbn47bvqO0s8FMUtN1EWSCmqYjMjKWlq3YbHz97S8erh9Zv+369ettfvzUbXGg1vWdf+jQoYsbNWowbtmKtfs/WbCimw7WQawIJoAJIIBIQkov2SxRcu4H3zZuHVfv0ttuue63rKyszQkJCZ4wB6jFZDRKCXDz515Y8NBvB91sMCpEUgAMMLzs08okwGAGVFVQ4TE33prz1WgAzfv0yfL6wVR3dSW1srsKwAnKUeA1Oo1CySFQOjkAbq1evSYFKc+lNd++q7CNwWKUOruFQYnAsYI8THp6EFlsJkp5Zh4aNoyFpvnIZDbp23aUNBo2fNpg5meXJSUllaWnMzNDVBhLTTJtuVoAELxQYmKi4jerOgbt6po4MZKZI75ZunJGesbqzorRIAEhSChc5izjnj3aaKNH3D4jItKSv3zJxjk//7yVLZFGIskK6aSv33Tgzk8+W5yTnp7+MRHl1AJrjqsUAJmZmWqXLl2axcTE5BORpxwHMAK4BECTwE1QhZ14FIAOwASgfjVNiDNwzSvmvL14bFGhxpZIkNSMkFJlm80jhozouyAm0vIOANeokQMuzdm0O1nTwExSqKoqjhWUyfc/+PeE2+7ou5qZTQAaAzhcQ/Sm4Dz7AGwF4CGiquMAQTbv9bquSf/k64a33zw6RzGZUC/Sapk5M62ZajIabVabjVnnP9QKCYBEVERkfQgiAQBCUfyvV6FME0QlZa7S6OhIXvW/jQPXrfudrJEGSJ9GBoX5WMlhGjfxrpL7B96w+ccff3Rv2WL2JCf3/HXtfdduSXt/RbzZYpCSNWE2RmL79mLTuPEvv3zbLVetKy4qLZYSOgT+PITyQ/4rrep0n5Gn+K2KfwfIYCDO3f/7nvr1ovcy8/dnw43pDAEgiEgyc/ydA59et2nD7yaz1QRNatB1HZrUIaU86a9R4EUOaFPVwg/Jr5JIBlTFAIYOEoJdZRq6dWumZXw+c6JVUd7fuXOnt02bNj7A2QywDkp6YPoLWf/ZokTYLIAEEQsmkgSS0HQNoJqlCxIBKino3av5+k8/nXmp16ufDJ7n1Ay0kWrxuTxShSJZZxAgCEQQCp9qMUI2a8QMhiQigq4Rm826nDBx8LdWRSkkolJmFnYAqWT7jZk/TH7o5pgN67dN9HhYJTKChY8AlswEoRjpVNuFQwYA0r1eXfg0lFaXH4CJmYhYIWImBOLqp1liKWUId4hfNyJSpM9XJkaMuG5znyu7TNq5c2d+IAmEU/0uYkFEh00m49RJT73e66MFK/tKUnUGKwAECJBg1DTHMPuHKIQ4e3Ne/I2LH3/UXG8QQZCBXU6n6BzfpGDGtDFpBQUF+W3bti0hIhm0agLiTcye/YZhesrorVdf0f6o2+UUpJx8eMQnPkKNgr+zxdTq2YWhcnNp7POoHBtt0CeMH5wGYMWYMSscQS9hhfuUAHNyMjLGjr2zYP3Wfc8cKfAKo1FVmGsmzM/FzNZpTyCzgUEOcf/9N/zUr8/laRkZGTvS0xNP6TjxBwDpv716df5y6ODrV5hMJoUZel2eozoKAIYQJN0unS7p0mjflIlDJqalZf+elJSk/0V0j5lZ7Ny5c9/4xwe/0Kldwy1ujxdQhKxq8zVUVGklsDYMikiF26Vx8wtN9PzzY5cQ0Zoz4ZgBzsAASgFkrV+/c8Hjk958fuuufGkzGZll3YsJVJYDqERENX33S511s42VgXcnfHFJu3aL5sxZZ6iMHGdmpKenK126tP6h3zUd37UZdSG5biaHVJYDHPVpugcCVq6hDIGEkT3uMuWG6zrkT3pi8Px9+7ZtSU7urlUmYBLIHmIiWsfMxw4cKrzri6/WxkZFRUtd8wk6ZypY7eEAwck74Pb4XKQy+AQ7qGYAgUjA6dLkRRfEeJ55MjkdOLSiZcsO+85ah/S7wH3PTB3zWaf2F5DLrZEQRg76PoKPEFuB1SsCUINFgJRSj6knlEH3Jixo06bpzKVLN+JkJt+ZcgEiYrvdnh/XOGpS0sCrX7FZddJ1YkA5b3WAGigH/dtQKIIdpS6RcG2H38Y/Mmij3W7Pv/HGGx1/N7HTbrf7iMgxdvTdn97Qt9tOt7tIkMLyeECulmeM1X4zkAlCgF1uDR07XqBPfCzpKQD/7NSp0zlbmZSUFAEPnDPso/8vvmMTj8vlJSLhTyMihAEQ2hHokEwwqD4a+3DfL1u1ar7CbrdriYmJ58RwJyJOTU2V2/YeKIqJtv7w1JSRK2wWkC6ZiRggXxgAIZT6UEiVLodEvxu7bBp0583vLv1wQ/H06dPluc7p79Ch+UEi2tU3ocuUhOs6ZgKaAMw6avnBYrW24pbBUInZU6ZR967N6aUXHpmGDKwwXlRIVeG7Z2bKyMgQRLTRwzz+5v7jftiSUxhrtRhYh05hAFSvqwfEAlIaYTQ5tUcfu31hjDVyJyWRXlV5/AHfgExPZ8UI7Jw0cfDiiZPeuv9YoS4VIwhcW7dS7dT8IIRBerxu3HpXt/U39evxzubNm0ur48pJSaRnZ2dH9buux8q7B16Zw/AIgqi1gYJaCQBFIZSVuunK3h1o1qxxGwsLC9cejY/PC+7UqnM0+X87KirqGID3pz41cuRlPZoXlbkcRDDJMACqw+onwOdh2aiRmUY/PGC+CYYXY2Nji/sIoVXXPbRt29Zjt9sZwK7xTw5Z1LSRkXw+J2p8mKRucACSuvSJe+7rveG6K7tPKSjIdTBzNKo5acNutxMRHb3ysk4vjBhy63pdd9fKmPFZAiA0/n+hMJeVepFwbafSZyYMe5SI8q1WmwAOadXPiUgHwFsObznw+CODbr+0S9wOzcOCSAZwUD3cgM4XDkCC4XbpHHdBfXrsiYHvK4r4b0pKClmt9XOJmjpCdV/xjePLiOjAszPGvN8glr1eD4Fg4NrCDGoNABgkNV0TY8belNurS4dFUjLZ7faQ1/ljZpGSkql269xm2ejk2zJVoy6khKwluTM13Q9AAHSQMHGZo4Suuap93oNDb57scBzJCTh7ONRVPAIpZnJw/x07Ryff/dTqtVs6Ll++8yKzSUjJLGp6sEDU9H0viOBxSW5xYQzNnDH8VwD/i4holOef+5qRpcPM1PbytiUAcv7xzJj3mza2lPm8OohEjWcDomYvP6BL0uvZhLj1lt5z27RsebTEcaRTuSPpNcQ0JWZmmjdvHrVu0WjGHbf2fMtqMwpdsgwD4O/cHJH0uB1Kj54ttk97auhXR49ueyTK1nBpIFmjxqVrDxs2zJObm2uY+nTy+j59Ov7mcjgEKcyoWXitHQAgIva4NLRq1UCzPzvy316vd2/Dhh1KiWpm/DUoji666CI3gJX/eHrknG5dLyKHwyeFoBprFdRYADCDVYMuHh57539aXtjkyOrVB3czp9foXKwgCOz2rMNNG8fMHjGs/3v1okyKptfczJGaZwUwQSgkHQ6HGDq0b9F9iTdOz8jI+DEpKalWnNAJ6AP6qFFprjlzkv9v2cq1Pb9duL2L2WyQEl5R0/ZcjQOAEAq7Sn18SedmzkmTh4wjopUp/pO8Z10GJRQgyMzMZCLKcfl4ypG8yd/9/L99sETYWGeduAZpBKKGTRw0TWOzBcrkiUM21reZZYr/DL+oLYsfpISEBD0lJUWYVWQPGdL3zXoxBqH7gqKAwxzgzw4fBgjSp7G4d8g1e6/v023h7t27f0lt3VraufZlWwREAYjoCDM/vXrNlis+XrCyu8lQTzJLUcsBcI7NGiYIQVzmdKNzfJOy1NSRrwF4s3Xr1jIwmbUy1k5/FJ8oY+aZe3cd+uzHn3IVq83MUvqoJgiCmoFEIaH5NG7awCYmPzk00wTMCzpXUMuJiGSgNc3KQffdMrFBfQP5vF6uKbkDoobMkvR4y+jOO3r+2q9P1xQiKjnbEz01VR8goqOJt131ryFDbszRdI9ADUkjCzkAFCHgLPVQj8vbuVKmjlpQWnowN7Dz68xpXD83S1fsdnvJxCfuferyHi0Put0sQMTESkiHKkI8MfD6NBkdaZYznx19CMAvr7ySdgzIEHWtVj9Rkg5ACqKFT025d26TJhb2eoSE0EJqFIYaAOz1aWLMIwN+79yuRUp+/p4cf65dYp0sx2G325kB6tm9a8boUTduEUJTmEOr4IYIAAwhmEudPvS6vHn+uLGJDwDZnzVpcnF+EBh1EQBBxTY3N3dX8rA7xlx/Xfwxr0MKFSoDGpiV8wMARASPR+O4Cyw09Zlh8wwGw0qiHr6AyVTX27RwXFycC8CPz0x+YHaTxuZSr0cwkRKSQoQhAYBk0hWVqf/1nd/t2bn9VwsXLjQFtH5Zxxf/OBdYunSDtc3FTd+7e9BV6SaLFFJXQzL2avMEHlfrFcHO0jKl/03dPc9Of+yH4tzcHXH9+/P50KCpAgicRORg5h+2bcu9Y8mSTbG2KAvLai5EVY0cgEEA+3yM2GiT+5Gxdy8CkFMvLu5YJ3/Z8/OOAuVq//vow3eltWgRBa8bsrr9Q6L6lh9gCBbw0LAh12f27Np60KhRo3bUJYdPZbkA/EmteT26dZx9773XZxG5FUb1ikFRPUsvoSgKl7lK6Yor2h6dMnH4z1u3/hyTlpbmC+Huo8TERCUlJUWEEgSBgFH+4w/fM3vAzd0KXKUeUkQwjazW6wAcGKgRToePW7aqL1KfTV4D4HNVjSlDiDJ7y3EdPciKhRAyFDWBiYjT09MVIvpqU852senX3PQDuUVkNAOyGjxEVY9+VkBskGYziZEP3LKufdwFC5ctW3bA36ihen2gweDS1q1bY5n5xbnvLnpx0aLMMYFq4SETB4mJWzglJUXEd2i77sGRfX8wGhShsS7rAAeQEEKVTlcZXZPQakfyiFtfWrYse0m/fv2KQxXpC1w3Ou9o3kUfzFt6jyVS3cbMa7KysvYkJCQUh0YfsXNqKvGddz7gHjH09rdXrd7R+rslv1xstZoky6qtQVOlABCksMfjobjmUXLalOHvEVF6wCIMlbdPEJHOzNbxj7922fbdeZrFFt3+xdc+mj/pifsHElFRKNrFBueia9fWhwEsyjtS1unQoekzs9cfYJvFxgxvleUOVBm6CICuq9JsEBg2+PpP49u3/DkzM1MNJaslIjDzTS+8+tGr6379rVVUdKSAhD5/7vL2y1atmcLMDe12IJTcKT09XWnSwPb2vYMS3mkUYxKss6zKGRNVs/QMUogdrhLltjt7FYxJvnv+hqUb1iUkJMhQTWwAfDGr126+68MPl/Tz+hQpSRNGk1cUFnqVV1/5/P5iZ3FSamrovJFExImJiUxEJQ/c1/+pK3u3XKVpbgVCVNlh03MOAGKAhMKlrjLu0KGBe8rEofMBbOx6Y1cHQnCYM6Dhc/fu8a0BJD097Y0bC4slqwZBzARNElkjzLwx+3fDk+PfGMHMt2VkZNhCePyMmVmUlcE0a+ajb8RdFJ3vdVVdK3txrnc/CR80H9hqMNCUiff+1Kh+5PI9e/a4Q5nexcyIjGwgJj89Z8T2LcVxFrPCUgbuhwgadGEyR3HWipxun3+VlZKYmNgqVClpgWNv8vvvfyqJjo7NnDAxMb1x/Qih66c/WnS2ovUcK4ESgFl6vA4xOrl/0YB+1zxLRJkB2RuSxU+yZ6jMLN9IW9h/RebG7iajVQOzGjyqxSBIAIqik9MptXfmLOzWtn2ry5l5Z1patoYQnelKTLzCTUQuZv5Pdvaey9LmLu0ZFWVlXZcnBaXXq4uzyTM8hxyAIQShtMyB3r3b6v94ZugjAFamMyuh2EnBa2akJnnz84489slH30w+lF8iFYOucLlWdgQJBRKSPbDYLGLT9t946rSXnwTQE8gOmUIY4ECK3W7/cob9wQd7924jykpcIHHiEQmGBAkWANqdjV9FnLudr0LXDDI2VhEjR9z0qQJ8TER6ov/NUDh8KD2dFWa+Yfqs+Y/v31/a0GxW6XSt4KXUhcViRfbP+W1nzHpzRnJyclwwtTtE0kumpqZKAHsnPHHPR00a1iPNq50QMCIQhDD4AOQlJiaKqgbAKXtnCiLpk2XixpsuW3lzv96frN6woWEotWkikomJuHhB+g8p3y1dH6eYzLo8BfusoMSSarRxevpPVy/54X+j/KZhaErRBPUQInJddUX8/HsG9drs8/oIUINWAek64HS6GgO4dPjw4WplwVpZAOgswQQCMcBBX7+icmmJA1f3auN6fdbj8wFk9e7Spbi6HT7BwR87dugSZu2BtWs3dHvhubR2uqawUKSQf9nlg8CSoRgkjhyVPPutz8dp8FyWmpoqKYRgZmYqLi7OnjJ5+HP9+sVLh6NEsGJglhCKQeWNG/a1+2D+5+P79+9vCri16ZwCwG4HBX400mIxG6T+h2+CiOBxa7J5ixgxdtSgDwF8R0SO8i3mq5v9S+nWAOWuV1/796ySUqW+QVGASkyKlEwWq0muX39QGTli9lhmHpGescUQKlFghx316tUrBPC/h5Jve61RfZtXasQgYiEkPB6F09KW3LB+029XM3Pcli1bDOcUAJ06HY/atTOZ1Ghd6gD5e2kTCfa4S8WIB2/Kveaa+HeI6BCHIrux3I6pX7/5wdn/TI9buXpnHBktUnLl8yyYWTEaVV79c86AjM8z70lM7ETBFrPVPaZUSpUBUbD/msu7TLjztss/FuwRzEIyMxlNRuz/zWl8/c2P5gK4JT4+3nema3BGg0lKIsnM/T9btHjOmrU/G2yWSIKugARxaVkRDRhwmXfMiNsXZGQkbUxJSRGhKN8SZHvM3HV19saX3527tBupRkkkxfH2LpVVkBQml9srn5+1oFfOrr2PMnNMZVnsORYF2Lx5s3F66pisLl2abPNpHgWkSB06ma1GueSHnxu/+8mi+5j5AiLSU84ArOKvJpWZBTPXP3DkyINvvfVVR81r9DeNF1543CSbNLF5xj1+37sA5rZqNVkEauiGgoJBnP7vvPnd8LxDxWw0Svo7iRWSiYwGCx085Ix6cdZn0wBcXVJS0iAjI3TZ1AHa+OKsUUtioqlU02VAz5JCkJHn/PObK3fsP/QWM/e1l9OLzpYDBDN1Y6dOevfyPdsc0mqJhJQ6JAupKB5l3CP3HLw0vuU7RLSre/fuIUvuDET5LpgwZXb/zMxtIirSJqUu6G9ZoEyQ7KWoiGi5ZOnGyNlp6bMiIyO7de68rXF5rlOdjK5Tp06+NWvW7G7XqvXnjz0ycKWqSCElmFnCYrLRrh1F+osvfXQbgIjA2tFZA2DUqDSFmdulTn/7qdWrd15gsFhYI00QGdjp1CmhT/tjw4fcPO7w4cP7AzJKCwXrX7dunYGZu32+cPnT3y1eezWpUgJSIah/3wVBDJ2dQjWpeOP1L5uv+unXge3bt28fSCULhXFAvXr1IiL6MXnEHc9d2jXuV83rISJVaroPMfWsWLz4Fzl81Ks3MHM0UdJpgSpOw/oNc+YkG3/5ZdPIr79eO8QLr5SKS2EQu9we2aZtJD399ENvENHXjRs3LgvVzs/KylKaNm1qcGraBe/N/eahY8fcUjUQ+T3P+t9bI2KABZj9PQqcTra8+mrGvQCcqampMjsEDQSJSBJRcSCX8Kc3Z094r0P7BuRyukGKygSpCFLwyy87xqzJ3vYyc7p6uriGONniExEOHjwYDeCqadPn3HmkkIVQTCBNgDTJNqtHuWVAj7ntWzR7LsUfZg1ZoKdPnz56s2bNLh8zeua0TZvyDLYIG5jPvdlOTGQyWfVfNvwe+fD4119k5kt6hKhkXfD0dHp6utK0UUzO/ff3W2S16EJqftirqqCCo05OSZ13uwbnsy5X/sWnAoE4lbevWbNm7V96Ze4r2evzL1bNJKWUQiGzdDt9fG1CfM6kJ4fPGDUqDXb/2feQ7P6FcxZamdk8572vB65bu7unwWDTpayi+rwsAJKKDqkvX77x6sX/+WUBM8eHQhcIdjVNTEyURJQ1dPDt/7hrYEK+01UqSBHMkslkUbAue2/Dl17+9C6zudEF6enpysnY4Z8AkJaWpgDg75b+1PurhWs7KWTWSUKoUNjtdlHHTg2V6fbH/gvANWdOsszIyBDVNQEB0RS0TMStybc22rnz90kffPBNcmkpS6EEx1MFoXzSwcwwqopSXOTWn5/5fvyBwwVTmLldiBRC2O32oIPuyJNPPrCyXfsmDqfLKYVQWZcEmzVS/3TBj80/+njxpUlJSXpaWtqfAnOioh3dp08fi8OhPfL2G19M3re3VJrNRsHMYGa2mHUadN9VrzVrFJVKRPlEpCclJVUbBwgiPyAHJYC4WS/NH7sn16EaLCby192p2luRkmGLUMSWTUd42rT3+gLoREQcNA3LgbTKH0GTOzs7u6xJbMTDI4bd8m6zhhGKzyd1IpCqCCoqZfWDfy2eWuTwjr7yymSqKArU8mx/1apVkW3atGk1Zers+3Ny8mNN5ggpdR8pisIFxwrp0SduLEseevcGIsorLMxrKYTVCAD7i/YffnbCsyVAIoCMKpn44cOHq23bto2mCKL8Pfm+K664InL2P+c9u3TFr42skVFSk24hwKiOTHepS4qMjNBX/ndL47GPvdKbmRcR9fAbjqE54FocAN+Pe3bvv+OtdxbGRddrxFLXhDCQ3LHrSIPnZsyb8OLzDxUcPrxvlRAiL3g2giqwr8aLs9akPTF+9q2uUpOuCEUhAnvcLnTpHuf89vPnvwXwrsEglvl80hIEkNlsLPV4fNUhAoLBcHN29ubnRiQ/92hBiVEYVCJUJwtmAhGxpgPRkZBvv/HEGzf07TXO7faAmW2hcIIF5qUdgMH3jXhu3PJlWzkiQiVmhpQsPS6P59OPxm+59ppe/7ZnZb1iT0hgItKDABBEJAuLedjg4VPezl6332SzRpBkLxGDwUaa9MxtJc0a2l7et+tg0Y4duXuzstbnl7q9EgBiIiyK0aYqpAlmlgQD/nzcM/haZZ8D3yVNsNuts6YJviqhU+Tu3bn/2r7D2UyYpSSpC6pOkzyQLiiEYLfHRZde2tSRdPe1U3/4bvmWoUPvHimEonAlKsWfqiBScET8l98hYmb506rt3/a9+ZLEHbsKLpk2dV4z1WgWfnORWfMKurBpvUNLlqYuiLLVm1DxGmBmdehDKV8vz9o3wKCQDugKWAVBQpAKyV54PV4oigGqwQChCn8PN/7DVj7hjiuuB5e768o8n/B7DAJBlzq8uheKqkAyQWWgWnNOAgAIumY1rRQmM0GwBW6HLhnyz3NwLsZ/2s8QDGZVuFw+HUKRJrNq+CPtTYCIpc8txE0DOvz63lsTk77//vvc/v37+4IcIOazL5a9OWXa3PukzyYFaaICPvwcVvGf8fVrEeWT/Kpr9/EfiCcFYEkA4Yz6clD5TmenTQo4C+UUkAwOtLKv5gKQJ6SHsRDCz/ZZR0WuKCU0o0lRU+1Jq+8beNP9RLRXVRQFxcWu/h/+a/m9zrJIzWb1CZykcBERg4kJzERgOtHYrm43AMPfjIOC+MZf3gvjJFvyrJf8xN9gggIOZslUt28Q/s7FFDj44j9TKE4SAFcNglwOXXvlpS86Xt67U39m/jcxc7/ExCef/2HVrh62iIYQLIHjTa9OHI2XNbAiQKrqz/8PYXkz/fiyV+zFQKfRk8ovnPybu45BFBADfCp+Xx3LL/15YZIhpQbVoJ4G4/57LivTcEfiJdr7s6c8qH6zcPFVQlCnKy5rV+zyeMpY81epYATGB2IGk5Bgs9lkNuf91kA5fAgwKCGrb8gBLqvqXlggERUEAxH+yEGlKmS5BAUqChkoIoYK5fgVT6z/eSbCG5UEDpff+ZAAXA1iXI6mTYtUsyHaWeQoAPklngoKzAkHj8XBYFTNkomP/JanfLno20vo8OFjVzdsGFMfwAEAuwG4A1eIAhCBP9qEGgF8kPfQ6CvxxbdSqRclEMwMO5PxnUMliBhQJIHJB5CEKoBgipLCpyq2xadg42chfoigsIBPKnATThBB4gTNqOq4AJO/yqqrqIzlpGRPsylPrQHwBICcALuTpzAcIgLvW12lhS3VRo1i/3uKaxwJPI5TGetHTVJAlxoTPBD+DNGTKv9n8vfZ4D+4jscj/UzQNMPx6dbLl+Q/l1p4uSmUQgeTBiINagCQ1a0PB7Ufo3BRicPpcwBF67/+evdVd9zh/YuvHgOAzZs3G+Pj4w+oFc7AnZypZ2Up1KePZoOYVap7bzcQCckmBBtkMhhBo+C4bVBBHyqvUpT/TMVnPtnrJ7kzXQDEVM7rH7g++aurlG/Lwfjjf+bjXPFPC37C906CWv8Twx8F9rP9UJ52BhMbhInI5XPagOcvbtFClnOW/QUdNWVmZko1WKzoLzxwEgA8QJHm02EiIg6khlerFVjRqju+6Kcw1U/2P1UwCCo8M51kTFRB/wDXmJYvDIamkgHApqZdu7oqUXSrFJV1nBOgClHrS/jXLRICknUvgAZ7MzPNZ+NDrqQKzH9o2sQVHCxhqn4pcFxIqcrFF1NlTzWfxengcgAIL3zoAcAMUhQDgPy4uDhXZesuivAU1hEUnOVR/zAA6hAMwgAIUxgAYapaAFDIDP8whR4ARkCTEmCoIY0Ehul0m7NypFbyxy+0mk0SUmNixvFgUNgcDM2KEzGIFPb7p31VB4CsrCAAWtkiY8RRryYjjUYhhOG0nCDkvvK6DgBBKC1zASyMABoB2F8lbCPgWTI7dTzoyVqVoAhtgK+oYJ10+goFMctTFDMVQgELoYaXqspYPqNBZC/R/CJHbJtO1xDRgco6gs4YAETEnJdnczdpMsIM7AIQA6AFgDyUOySp+/8Jhsx+B7ADNa1net0BgKYDd0uguNTr/THWaNxFRO4qURz2MpsbA429xW5VSpfV7CwoskTVs5V6vDCaTvys1wNEmkxUUFRQUn/3wYLcI0foooYNwwA4x7QP+2DrPrBnjMVi8KhqzlrgaJ9KHtE/YwCsYza0A2IjifIDXMEEHFL9mmCzCp8+CKAZAXCdD63gzivTIZhAEl7YmkGBBBACIM/mjCZVdvHLX+Svwo7nYzewMIUpTGEKU5jCFKYwhanG0/8DRix/Po0gANoAAAAASUVORK5CYII=" alt="Alliance Bank" style="width:100%;height:100%;object-fit:contain;display:block;" />
-          </span>
-          <span>Alliance Bank · SavePlus</span>
-        </div>
-        <span class="pill-tag">30-Sec Quiz</span>
+  <div class="app-shell">
+    <!-- Top Official Brand Bar -->
+    <div class="brand-bar">
+      <div class="brand-left">
+        <!-- Official Alliance Bank Vector Logo -->
+        <svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Alliance Bank Logo">
+          <rect x="8" y="84" width="84" height="12" fill="#EB1F26"/>
+          <path d="M8 12 H92 V80 H8 Z" fill="#182259"/>
+          <polygon points="50,2 96,80 4,80" fill="#182259"/>
+          <polygon points="50,14 86,76 62,76 50,55 38,76 14,76" fill="#FFFFFF"/>
+        </svg>
+        <div class="brand-name">ALLIANCE BANK · SAVEPLUS</div>
       </div>
-      <h1>Buy back your <span>time</span>.</h1>
-      <p>Tap 1 switch below to get your personalised RM20 digital setup path — zero personal data required.</p>
-    </header>
-
-    <div class="content">
-      <!-- SCREEN 1: QUIZ -->
-      <section id="screen-quiz" class="screen active">
-        <div class="step-label">What's stealing your time & holding your savings back?</div>
-
-        <div class="option-list">
-          <button type="button" class="option-card" data-key="switcher" onclick="selectOption('switcher', this)">
-            <div class="option-text">
-              <h3>A. Branch Queues &amp; Clunky Legacy App</h3>
-              <p>Frustrated Switchers: Tired of taking annual leave just to queue at a branch.</p>
-            </div>
-            <div class="toggle" aria-hidden="true"></div>
-          </button>
-
-          <button type="button" class="option-card" data-key="offhour" onclick="selectOption('offhour', this)">
-            <div class="option-text">
-              <h3>B. Off-Duty After 4:00 PM Branch Cut-Off</h3>
-              <p>Off-Hour Openers: Irregular flight or shift hours clash with 9:30 AM–4:00 PM bank hours.</p>
-            </div>
-            <div class="toggle" aria-hidden="true"></div>
-          </button>
-
-          <button type="button" class="option-card" data-key="goalbased" onclick="selectOption('goalbased', this)">
-            <div class="option-text">
-              <h3>C. Mixed Gig Earnings &amp; RM250+ Barriers</h3>
-              <p>Goal-Based Openers: Want a clean RM20 2nd savings pot without RM250–RM1,000 lock-in.</p>
-            </div>
-            <div class="toggle" aria-hidden="true"></div>
-          </button>
-        </div>
-
-        <button type="button" id="btn-see-result" class="btn-primary" disabled onclick="showResult()">
-          Save Time. Switch On &rarr;
-        </button>
-
-        <div class="trust-strip">
-          <strong>Zero login · PDPA Safe</strong> · PIDM protected up to RM250,000 per depositor · 1M+ DuitNow QR stores
-        </div>
-      </section>
-
-      <!-- SCREEN 2: PERSONALISED RESULT -->
-      <section id="screen-result" class="screen">
-        <span id="res-badge" class="result-badge">Your Personalised Switch</span>
-        <h2 id="res-title" class="result-title"></h2>
-        <div id="res-rec" class="result-rec"></div>
-
-        <div id="res-benefits" class="benefit-list"></div>
-
-        <a id="res-cta" class="btn-primary" href="https://www.alliancebank.com.my/" target="_blank" rel="noopener">
-          Switch On with RM20 &rarr;
-        </a>
-
-        <button type="button" class="btn-secondary" onclick="retakeQuiz()">
-          &larr; Try Another Switch
-        </button>
-
-        <div class="trust-strip">
-          <strong>Transparent Disclosures:</strong> 0% (RM0–RM20k), 0.95%–2.75% p.a. (&gt;RM20k, eff. 15 Jul 2025) · RM10k MAB fee waiver · PIDM up to RM250,000 · Subject to scheduled maintenance windows · T&amp;Cs apply.
-        </div>
-      </section>
+      <div class="quiz-pill">30-Sec Quiz</div>
     </div>
-  </main>
+
+    <!-- SCREEN 1: WELCOME & START -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-hero">
+        <h1 class="welcome-title">FIND YOUR<br><span>BANKING SWITCH!</span> ⚡</h1>
+        <p class="welcome-sub">Take the 30-Sec Quiz &amp; Buy Back Your Time.<br>No branch queues. Start with RM20 via DuitNow.</p>
+
+        <div class="mascot-stage">
+          <div class="persona-row">
+            <div class="persona-chip">
+              <div class="persona-emoji p-office">👔</div>
+              <span>Office</span>
+            </div>
+            <div class="persona-chip">
+              <div class="persona-emoji p-batik">✈️</div>
+              <span>Cabin Crew</span>
+            </div>
+            <div class="persona-chip">
+              <div class="persona-emoji p-grab">🛵</div>
+              <span>Grab Rider</span>
+            </div>
+          </div>
+
+          <div class="mascot-bottom">
+            <img src="./penguin.png" alt="Alliance Penguin Mascot" class="penguin-img"
+                 onerror="this.style.display='none'; document.getElementById('penguin-fb-1').style.display='inline-block';" />
+            <span id="penguin-fb-1" style="display:none; font-size:54px;">🐧</span>
+            <div class="demo-switch">
+              SWITCH ON <span class="demo-knob"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-badges">
+          <span class="trust-badge">⏱ 30 Seconds</span>
+          <span class="trust-badge">🔒 No Login Required</span>
+          <span class="trust-badge">✅ PDPA Safe</span>
+        </div>
+
+        <button class="btn-primary" onclick="goToQuiz()">Start 30s Quiz! 🚀</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: GAMIFIED Q&A -->
+    <section id="screen-quiz" class="screen">
+      <div class="progress-wrap">
+        <div class="progress-label">Question 1 of 1 • 100% Fun ⏳</div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+      </div>
+
+      <h2 class="q-title">What's stealing your time &amp; holding your savings back?</h2>
+
+      <div class="options-list">
+        <div class="option-card" id="opt-A" onclick="selectOption('A')">
+          <div class="opt-left">
+            <div class="opt-icon p-office">🏢</div>
+            <div>
+              <div class="opt-text-title">Taking leave for endless bank queues</div>
+              <div class="opt-text-sub">Frustrated Switchers • Clunky legacy apps</div>
+            </div>
+          </div>
+          <div class="toggle"></div>
+        </div>
+
+        <div class="option-card" id="opt-B" onclick="selectOption('B')">
+          <div class="opt-left">
+            <div class="opt-icon p-batik">✈️</div>
+            <div>
+              <div class="opt-text-title">Irregular shifts &amp; 4:00 PM branch cut-offs</div>
+              <div class="opt-text-sub">Off-Hour Openers • Cabin crew &amp; shift staff</div>
+            </div>
+          </div>
+          <div class="toggle"></div>
+        </div>
+
+        <div class="option-card" id="opt-C" onclick="selectOption('C')">
+          <div class="opt-left">
+            <div class="opt-icon p-grab">🛵</div>
+            <div>
+              <div class="opt-text-title">Messy gig cash &amp; high RM250 deposit</div>
+              <div class="opt-text-sub">Goal-Based Openers • Delivery &amp; gig earners</div>
+            </div>
+          </div>
+          <div class="toggle"></div>
+        </div>
+      </div>
+
+      <p class="micro-note">Zero personal data required • Tap 1 switch above!</p>
+      <button id="btn-show-result" class="btn-primary" disabled onclick="showResult()">Show My Custom Switch! →</button>
+    </section>
+
+    <!-- SCREEN 3: TAILORED RESULT CARD -->
+    <section id="screen-result" class="screen">
+      <div class="match-header">
+        <div class="match-tag">MATCH FOUND! 🎉</div>
+        <img src="./penguin.png" alt="Alliance Penguin" class="penguin-mini"
+             onerror="this.style.display='none'; document.getElementById('penguin-fb-2').style.display='inline-block';" />
+        <span id="penguin-fb-2" style="display:none; font-size:40px;">🐧</span>
+      </div>
+
+      <div class="result-box">
+        <div id="res-badge" class="res-badge">THE SAVE-TIME SWITCHER ⚡</div>
+        <div id="res-product" class="res-product">Alliance SavePlus / SavePlus-i</div>
+        <div id="res-headline" class="res-headline">Done Taking Leave Just to Queue? Switch On.</div>
+        <ul id="res-benefits" class="benefit-list"></ul>
+      </div>
+
+      <a class="btn-primary" href="https://www.alliancebank.com.my/personal/deposits/saveplus-account.aspx" target="_blank" rel="noopener">
+        Switch On with RM20 🚀
+      </a>
+      <button class="btn-secondary" onclick="resetQuiz()">← Try Another Switch</button>
+    </section>
+
+    <!-- Footer Disclosures -->
+    <div class="footer-bar">
+      <strong>PIDM Protected up to RM250,000</strong> • Alliance Bank Malaysia Berhad<br>
+      0% (RM0–RM20k), 0.95%–2.75% p.a. (&gt;RM20k, eff. 15 Jul 2025) • RM10k MAB fee waiver • T&amp;Cs apply • Opens in allianceonline
+    </div>
+  </div>
 
   <script>
     let selectedKey = null;
 
     const results = {
-      switcher: {
-        badge: "Frustrated Switchers · Seamless eKYC",
-        title: "Done Taking Leave Just to Queue? Switch On.",
-        rec: "Recommended: Alliance SavePlus Account via allianceonline",
+      A: {
+        badge: "THE SAVE-TIME SWITCHER ⚡",
+        product: "Alliance SavePlus Account (via allianceonline)",
+        headline: "Done Taking Leave Just to Queue? Switch On.",
         benefits: [
-          {
-            title: "1. Paperless MyKad eKYC — Zero Branch Queues",
-            desc: "Skip taking annual leave. Open or switch online via the allianceonline app with your MyKad and existing local CASA/-i."
-          },
-          {
-            title: "2. Start with RM20 via DuitNow (Zero Missions)",
-            desc: "No RM1,500 monthly payroll hoops or complex 3-task checklists. Activate effortlessly with RM20 via DuitNow."
-          },
-          {
-            title: "3. Bank-Grade Trust & Transparent Tiers",
-            desc: "Protected by PIDM up to RM250,000, one-click payment kill-switch, RM10k MAB fee waiver, and clear 0%–2.75% p.a. tiers."
-          }
-        ],
-        utm: "switcher"
+          "Paperless MyKad eKYC via allianceonline — zero branch queues or annual leave.",
+          "Start with just RM20 via DuitNow (no RM1,500 payroll hoops or 3-task missions).",
+          "1M+ DuitNow QR stores nationwide & transparent 0%–2.75% p.a. tiers.",
+          "PIDM protected up to RM250,000 & one-click payment kill-switch."
+        ]
       },
-      offhour: {
-        badge: "Off-Hour Openers · Beyond 4:00 PM",
-        title: "Banks Close at 4 PM. Your Flights Don't.",
-        rec: "Recommended: SavePlus / SavePlus Account-i (Shariah-Compliant)",
+      B: {
+        badge: "THE OFF-HOUR OPENER ✈️",
+        product: "Alliance SavePlus / SavePlus Account-i",
+        headline: "Banks Close at 4 PM. Your Schedule Doesn't.",
         benefits: [
-          {
-            title: "1. Open Online Beyond Branch Hours",
-            desc: "Apply on your own schedule after landing or off-shift via allianceonline (subject to scheduled maintenance windows)."
-          },
-          {
-            title: "2. Activate with Just RM20 via DuitNow",
-            desc: "Save RM980 upfront compared to the RM1,000 physical branch opening deposit — debit card mailed directly to you."
-          },
-          {
-            title: "3. Protected Against Online Scams",
-            desc: "Equipped with a one-click payment kill-switch and PIDM protection up to RM250,000 per depositor."
-          }
-        ],
-        utm: "offhour"
+          "Open online beyond 9:30 AM–4:00 PM branch hours (subject to scheduled maintenance).",
+          "Shariah-compliant SavePlus Account-i available right inside allianceonline.",
+          "Activate with RM20 via DuitNow from your existing local CASA/-i.",
+          "PIDM protected up to RM250,000 & one-click payment kill-switch."
+        ]
       },
-      goalbased: {
-        badge: "Goal-Based Openers · RM20 2nd Account",
-        title: "Keep Your Daily Gig Earnings Separate.",
-        rec: "Recommended: SavePlus 2nd Savings Pot via allianceonline",
+      C: {
+        badge: "THE GOAL-BASED OPENER 🛵",
+        product: "Alliance SavePlus — Your Clean 2nd Savings Pot",
+        headline: "Keep Daily Gig Earnings Separate with RM20.",
         benefits: [
-          {
-            title: "1. Start Your 2nd Account with Just RM20",
-            desc: "No RM250 incumbent or RM1,000 branch deposit lock-in. Ring-fence daily delivery/gig earnings instantly via DuitNow."
-          },
-          {
-            title: "2. Instant Liquidity at 1M+ DuitNow QR Stores",
-            desc: "Keep cash accessible for petrol or bike maintenance instead of locking funds into rigid 12-month Fixed Deposits."
-          },
-          {
-            title: "3. Low Friction & Full Protection",
-            desc: "PIDM protected up to RM250,000, one-click kill-switch, and transparent 0%–2.75% p.a. tiered rates."
-          }
-        ],
-        utm: "goalbased"
+          "Skip RM250 incumbent & RM1,000 branch deposits — start with RM20 via DuitNow.",
+          "Ring-fence daily GrabFood / gig payouts cleanly from petrol & meal spending.",
+          "Tap & pay anytime at 1M+ DuitNow QR stores with instant liquidity.",
+          "PIDM protected up to RM250,000 & RM10k MAB fee waiver as savings grow."
+        ]
       }
     };
 
-    function selectOption(key, el) {
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToQuiz() {
+      showScreen('screen-quiz');
+    }
+
+    function selectOption(key) {
       selectedKey = key;
-      document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
-      el.classList.add('selected');
-      document.getElementById('btn-see-result').disabled = false;
+      ['A', 'B', 'C'].forEach(k => {
+        document.getElementById('opt-' + k).classList.toggle('selected', k === key);
+      });
+      document.getElementById('btn-show-result').disabled = false;
     }
 
     function showResult() {
       if (!selectedKey) return;
       const data = results[selectedKey];
       document.getElementById('res-badge').textContent = data.badge;
-      document.getElementById('res-title').textContent = data.title;
-      document.getElementById('res-rec').textContent = data.rec;
+      document.getElementById('res-product').textContent = data.product;
+      document.getElementById('res-headline').textContent = data.headline;
 
-      const listEl = document.getElementById('res-benefits');
-      listEl.innerHTML = data.benefits.map(b => `
-        <div class="benefit-item">
-          <strong>${b.title}</strong>
-          <span>${b.desc}</span>
-        </div>
-      `).join('');
+      const ul = document.getElementById('res-benefits');
+      ul.innerHTML = data.benefits
+        .map(b => `<li><span class="check">✔</span><span>${b}</span></li>`)
+        .join('');
 
-      document.getElementById('res-cta').href =
-        "https://www.alliancebank.com.my/?utm_source=quiz&utm_medium=qr&utm_campaign=saveplus_switchon&utm_content=" + data.utm;
-
-      document.getElementById('screen-quiz').classList.remove('active');
-      document.getElementById('screen-result').classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showScreen('screen-result');
     }
 
-    function retakeQuiz() {
-      document.getElementById('screen-result').classList.remove('active');
-      document.getElementById('screen-quiz').classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function resetQuiz() {
+      selectedKey = null;
+      ['A', 'B', 'C'].forEach(k => document.getElementById('opt-' + k).classList.remove('selected'));
+      document.getElementById('btn-show-result').disabled = true;
+      showScreen('screen-quiz');
     }
   </script>
 </body>
