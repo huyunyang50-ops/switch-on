@@ -39,7 +39,18 @@
       border-radius: 28px;
       box-shadow: 0 20px 50px rgba(20, 30, 70, 0.14);
       overflow: hidden;
+      position: relative;
       border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
     }
 
     .brand-bar {
@@ -49,6 +60,8 @@
       padding: 16px 20px;
       background: #FFFFFF;
       border-bottom: 1px solid #F1F5F9;
+      position: relative;
+      z-index: 2;
     }
     .brand-left { display: flex; align-items: center; gap: 10px; }
     .brand-name {
@@ -67,12 +80,24 @@
       border-radius: 999px;
     }
 
-    .screen { display: none; padding: 20px 20px 24px; animation: fadeUp 0.35s ease; }
+    .screen { display: none; padding: 20px 20px 24px; position: relative; animation: fadeUp 0.35s ease; }
     .screen.active { display: block; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Decorative Static Ribbons / Confetti */
+    .deco-confetti {
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 100%;
+      height: 76px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .welcome-hero, .result-content { position: relative; z-index: 1; }
 
     /* Screen 1 */
     .welcome-hero { text-align: center; }
@@ -96,7 +121,7 @@
       background: linear-gradient(180deg, #F8FAFF 0%, #EEF3FC 100%);
       border: 1.5px solid #E2E8F0;
       border-radius: 22px;
-      padding: 14px 12px 14px;
+      padding: 14px 12px;
       margin-bottom: 14px;
       overflow: hidden;
     }
@@ -185,8 +210,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 14px;
+      gap: 10px;
+      padding: 11px 12px;
       border: 2px solid var(--border);
       border-radius: 16px;
       background: #FFFFFF;
@@ -200,25 +225,50 @@
       box-shadow: 0 6px 16px rgba(235, 31, 38, 0.1);
     }
     .opt-left { display: flex; align-items: center; gap: 11px; }
-    .opt-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 21px;
+
+    /* Character Scene Box with Mini-Illustration beside Head */
+    .char-scene {
+      width: 76px;
+      height: 54px;
+      border-radius: 14px;
+      position: relative;
       flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(20, 30, 70, 0.08);
+      overflow: hidden;
     }
-    .p-office { background: #E0E7FF; }
-    .p-batik { background: #CCFBF1; border: 1.5px solid #0D9488; }
-    .p-grab { background: #DCFCE7; border: 1.5px solid #16A34A; }
-    .opt-text-title { font-weight: 700; font-size: 13.5px; color: var(--navy); line-height: 1.3; margin-bottom: 2px; }
-    .opt-text-sub { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+    .scene-office { background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%); }
+    .scene-batik  { background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%); }
+    .scene-grab   { background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%); }
+
+    .char-face {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 52px;
+      background-image: url('./characters.png');
+      background-repeat: no-repeat;
+      background-size: 295% auto;
+    }
+    .av-office { background-position: 10% 16%; }
+    .av-batik  { background-position: 50% 14%; }
+    .av-grab   { background-position: 91% 14%; }
+
+    .mini-prop {
+      position: absolute;
+      right: 4px;
+      top: 5px;
+      width: 26px;
+      height: 26px;
+      filter: drop-shadow(0 2px 3px rgba(20, 30, 70, 0.14));
+    }
+
+    .opt-text-title { font-weight: 700; font-size: 13px; color: var(--navy); line-height: 1.3; margin-bottom: 2px; }
+    .opt-text-sub { font-size: 11px; color: var(--muted); line-height: 1.3; }
 
     .toggle {
-      width: 46px;
-      height: 26px;
+      width: 44px;
+      height: 25px;
       background: #CBD5E1;
       border-radius: 999px;
       position: relative;
@@ -230,27 +280,28 @@
       position: absolute;
       top: 3px;
       left: 3px;
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       background: #FFF;
       border-radius: 50%;
       box-shadow: 0 2px 4px rgba(0,0,0,0.18);
       transition: transform 0.22s ease;
     }
     .option-card.selected .toggle { background: var(--red); }
-    .option-card.selected .toggle::after { transform: translateX(20px); }
+    .option-card.selected .toggle::after { transform: translateX(19px); }
 
     /* Screen 3 */
     .match-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .match-tag { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px; color: var(--navy); }
+    .match-tag { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 19px; color: var(--navy); }
     .penguin-mini { width: 58px; height: 58px; object-fit: contain; }
     .result-box {
       background: #F8FAFC;
       border: 1.5px solid #E2E8F0;
       border-radius: 18px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 16px;
     }
+    .res-top { text-align: center; margin-bottom: 10px; }
     .res-badge {
       display: inline-block;
       font-size: 10.5px;
@@ -260,11 +311,18 @@
       background: #E0E7FF;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .res-product { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; color: var(--navy); margin-bottom: 4px; }
-    .res-headline { font-size: 13px; font-weight: 600; color: var(--red); margin-bottom: 12px; }
-    .benefit-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .res-product { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16.5px; color: var(--navy); margin-bottom: 3px; }
+    .res-headline { font-size: 12.5px; font-weight: 600; color: var(--red); margin-bottom: 10px; }
+    .result-characters {
+      width: 82%;
+      max-height: 108px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .benefit-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .benefit-list li { font-size: 12.5px; line-height: 1.4; color: #334155; display: flex; align-items: flex-start; gap: 8px; }
     .check { color: var(--green); font-weight: 800; flex-shrink: 0; }
 
@@ -317,6 +375,9 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- Dynamic Confetti Layer -->
+    <canvas id="confetti-canvas"></canvas>
+
     <div class="brand-bar">
       <div class="brand-left">
         <svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Alliance Bank Logo">
@@ -332,18 +393,23 @@
 
     <!-- SCREEN 1: WELCOME -->
     <section id="screen-welcome" class="screen active">
+      <svg class="deco-confetti" viewBox="0 0 400 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 24 C32 14, 42 30, 52 18" stroke="#EB1F26" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="38" cy="48" r="3.5" fill="#F59E0B"/>
+        <path d="M350 18 C360 28, 370 12, 380 24" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="364" cy="48" r="3.5" fill="#3B82F6"/>
+        <rect x="64" y="14" width="7" height="7" rx="1.5" transform="rotate(25 64 14)" fill="#3B82F6"/>
+        <rect x="328" y="34" width="7" height="7" rx="1.5" transform="rotate(-20 328 34)" fill="#EB1F26"/>
+      </svg>
+
       <div class="welcome-hero">
         <h1 class="welcome-title">FIND YOUR<br><span>BANKING SWITCH!</span> ⚡</h1>
         <p class="welcome-sub">Take the 30-Sec Quiz &amp; Buy Back Your Time.<br>No branch queues. Start with RM20 via DuitNow.</p>
 
         <div class="mascot-stage">
-          <img src="./characters.png?v=2" alt="Office Worker, Cabin Crew & Grab Rider" class="characters-img"
-               onerror="this.style.display='none';" />
-
+          <img src="./characters.png" alt="Office Worker, Cabin Crew & Grab Rider" class="characters-img" />
           <div class="mascot-bottom">
-            <img src="./penguin.png" alt="Alliance Penguin Mascot" class="penguin-img"
-                 onerror="this.style.display='none'; document.getElementById('penguin-fb-1').style.display='inline-block';" />
-            <span id="penguin-fb-1" style="display:none; font-size:54px;">🐧</span>
+            <img src="./penguin.png" alt="Alliance Penguin Mascot" class="penguin-img" />
             <div class="demo-switch">
               SWITCH ON <span class="demo-knob"></span>
             </div>
@@ -370,33 +436,65 @@
       <h2 class="q-title">What's stealing your time &amp; holding your savings back?</h2>
 
       <div class="options-list">
+        <!-- Option A: Office Worker + Queue Ticket Mini-Illustration -->
         <div class="option-card" id="opt-A" onclick="selectOption('A')">
           <div class="opt-left">
-            <div class="opt-icon p-office">🏢</div>
+            <div class="char-scene scene-office" aria-label="Office Worker with Queue Ticket">
+              <div class="char-face av-office"></div>
+              <svg class="mini-prop" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <!-- Queue Ticket -->
+                <rect x="4" y="6" width="21" height="22" rx="3" fill="#FFFFFF" stroke="#141E46" stroke-width="1.8"/>
+                <line x1="8" y1="12" x2="21" y2="12" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="2 2"/>
+                <text x="14.5" y="22" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="8" fill="#EB1F26">Q88</text>
+                <!-- Sweat Drop -->
+                <path d="M27 3 C27 3 30 7 30 8.8 C30 10.3 28.7 11.5 27 11.5 C25.3 11.5 24 10.3 24 8.8 C24 7 27 3 27 3 Z" fill="#38BDF8" stroke="#141E46" stroke-width="1.2"/>
+              </svg>
+            </div>
             <div>
-              <div class="opt-text-title">Taking leave for endless bank queues</div>
+              <div class="opt-text-title">Taking leave for endless bank queues 😮‍💨</div>
               <div class="opt-text-sub">Frustrated Switchers • Clunky legacy apps</div>
             </div>
           </div>
           <div class="toggle"></div>
         </div>
 
+        <!-- Option B: Cabin Crew + 4:00 PM Clock Mini-Illustration -->
         <div class="option-card" id="opt-B" onclick="selectOption('B')">
           <div class="opt-left">
-            <div class="opt-icon p-batik">✈️</div>
+            <div class="char-scene scene-batik" aria-label="Cabin Crew with 4 PM Clock">
+              <div class="char-face av-batik"></div>
+              <svg class="mini-prop" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="13" fill="#FFFFFF" stroke="#141E46" stroke-width="2"/>
+                <!-- Red/Pink 12-to-4 Cut-off Wedge -->
+                <path d="M16 16 L16 4 A12 12 0 0 1 26.4 22 Z" fill="#FECDD3"/>
+                <line x1="16" y1="16" x2="16" y2="8" stroke="#141E46" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="16" y1="16" x2="22.5" y2="19.5" stroke="#EB1F26" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="16" cy="16" r="2" fill="#141E46"/>
+              </svg>
+            </div>
             <div>
-              <div class="opt-text-title">Irregular shifts &amp; 4:00 PM branch cut-offs</div>
+              <div class="opt-text-title">Irregular shifts &amp; 4:00 PM branch cut-offs ✈️</div>
               <div class="opt-text-sub">Off-Hour Openers • Cabin crew &amp; shift staff</div>
             </div>
           </div>
           <div class="toggle"></div>
         </div>
 
+        <!-- Option C: Grab Rider + Crossed-Out RM250 Mini-Illustration -->
         <div class="option-card" id="opt-C" onclick="selectOption('C')">
           <div class="opt-left">
-            <div class="opt-icon p-grab">🛵</div>
+            <div class="char-scene scene-grab" aria-label="Grab Rider with Crossed-Out RM250">
+              <div class="char-face av-grab"></div>
+              <svg class="mini-prop" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="6" width="28" height="20" rx="4" fill="#FFFFFF" stroke="#141E46" stroke-width="1.8"/>
+                <text x="16" y="19" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="8.5" fill="#141E46">250</text>
+                <!-- Bold Red X -->
+                <line x1="5" y1="8" x2="27" y2="24" stroke="#EB1F26" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="27" y1="8" x2="5" y2="24" stroke="#EB1F26" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
             <div>
-              <div class="opt-text-title">Messy gig cash &amp; high RM250 deposit</div>
+              <div class="opt-text-title">Messy gig cash &amp; high RM250 deposit 🛵</div>
               <div class="opt-text-sub">Goal-Based Openers • Delivery &amp; gig earners</div>
             </div>
           </div>
@@ -410,24 +508,35 @@
 
     <!-- SCREEN 3: RESULT -->
     <section id="screen-result" class="screen">
-      <div class="match-header">
-        <div class="match-tag">MATCH FOUND! 🎉</div>
-        <img src="./penguin.png" alt="Alliance Penguin" class="penguin-mini"
-             onerror="this.style.display='none'; document.getElementById('penguin-fb-2').style.display='inline-block';" />
-        <span id="penguin-fb-2" style="display:none; font-size:40px;">🐧</span>
-      </div>
+      <svg class="deco-confetti" viewBox="0 0 400 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 16 C28 6, 38 22, 48 12" stroke="#EB1F26" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="96" cy="14" r="3.5" fill="#F59E0B"/>
+        <path d="M240 12 C250 22, 260 6, 270 18" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+        <rect x="295" y="10" width="7" height="7" rx="1.5" transform="rotate(20 295 10)" fill="#3B82F6"/>
+      </svg>
 
-      <div class="result-box">
-        <div id="res-badge" class="res-badge">THE SAVE-TIME SWITCHER ⚡</div>
-        <div id="res-product" class="res-product">Alliance SavePlus / SavePlus-i</div>
-        <div id="res-headline" class="res-headline">Done Taking Leave Just to Queue? Switch On.</div>
-        <ul id="res-benefits" class="benefit-list"></ul>
-      </div>
+      <div class="result-content">
+        <div class="match-header">
+          <div class="match-tag">MATCH FOUND! 🎉</div>
+          <img src="./penguin.png" alt="Alliance Penguin" class="penguin-mini" />
+        </div>
 
-      <a class="btn-primary" href="https://www.alliancebank.com.my/" target="_blank" rel="noopener">
-        Switch On with RM20 🚀
-      </a>
-      <button class="btn-secondary" onclick="resetQuiz()">← Try Another Switch</button>
+        <div class="result-box">
+          <div class="res-top">
+            <div id="res-badge" class="res-badge">THE SAVE-TIME SWITCHER ⚡</div>
+            <div id="res-product" class="res-product">Alliance SavePlus / SavePlus-i</div>
+            <div id="res-headline" class="res-headline">Done Taking Leave Just to Queue? Switch On.</div>
+          </div>
+
+          <img src="./characters.png" alt="KL Young Adults" class="result-characters" />
+          <ul id="res-benefits" class="benefit-list"></ul>
+        </div>
+
+        <a class="btn-primary" href="https://www.alliancebank.com.my/" target="_blank" rel="noopener">
+          Switch On with RM20 🚀
+        </a>
+        <button class="btn-secondary" onclick="resetQuiz()">← Try Another Switch</button>
+      </div>
     </section>
 
     <div class="footer-bar">
@@ -503,6 +612,7 @@
         .join('');
 
       showScreen('screen-result');
+      launchConfetti();
     }
 
     function resetQuiz() {
@@ -510,6 +620,49 @@
       ['A', 'B', 'C'].forEach(k => document.getElementById('opt-' + k).classList.remove('selected'));
       document.getElementById('btn-show-result').disabled = true;
       showScreen('screen-quiz');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      const colors = ['#EB1F26', '#141E46', '#F59E0B', '#16A34A', '#3B82F6', '#EC4899'];
+      const pieces = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        w: 6 + Math.random() * 5,
+        h: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 2.5,
+        vy: 2.5 + Math.random() * 3.5,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 130) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
     }
   </script>
 </body>
