@@ -43,7 +43,6 @@
       border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
-    /* Confetti Canvas */
     #confetti-canvas {
       position: absolute;
       inset: 0;
@@ -87,7 +86,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Decorative Static Ribbons / Confetti */
     .deco-confetti {
       position: absolute;
       top: 8px;
@@ -210,8 +208,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
+      gap: 8px;
+      padding: 10px 12px;
       border: 2px solid var(--border);
       border-radius: 16px;
       background: #FFFFFF;
@@ -224,9 +222,8 @@
       background: #FFF5F5;
       box-shadow: 0 6px 16px rgba(235, 31, 38, 0.1);
     }
-    .opt-left { display: flex; align-items: center; gap: 11px; }
+    .opt-left { display: flex; align-items: center; gap: 10px; }
 
-    /* Character Scene Box with Mini-Illustration beside Head */
     .char-scene {
       width: 76px;
       height: 54px;
@@ -240,7 +237,7 @@
     .scene-batik  { background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%); }
     .scene-grab   { background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%); }
 
-        .char-face {
+    .char-face {
       position: absolute;
       left: 4px;
       top: 5px;
@@ -249,7 +246,7 @@
       border-radius: 50%;
       background-color: #FFFFFF;
       border: 2px solid #FFFFFF;
-      background-image: url("./characters.png?v=3");
+      background-image: url('./characters.png?v=3');
       background-repeat: no-repeat;
       background-size: 365% auto;
       box-shadow: 0 2px 5px rgba(20, 30, 70, 0.12);
@@ -267,8 +264,8 @@
       filter: drop-shadow(0 2px 3px rgba(20, 30, 70, 0.14));
     }
 
-    .opt-text-title { font-weight: 700; font-size: 13px; color: var(--navy); line-height: 1.3; margin-bottom: 2px; }
-    .opt-text-sub { font-size: 11px; color: var(--muted); line-height: 1.3; }
+    .opt-text-title { font-weight: 700; font-size: 12.5px; color: var(--navy); line-height: 1.3; margin-bottom: 2px; }
+    .opt-text-sub { font-size: 10.5px; color: var(--muted); line-height: 1.25; }
 
     .toggle {
       width: 44px;
@@ -379,7 +376,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Dynamic Confetti Layer -->
     <canvas id="confetti-canvas"></canvas>
 
     <div class="brand-bar">
@@ -408,10 +404,10 @@
 
       <div class="welcome-hero">
         <h1 class="welcome-title">FIND YOUR<br><span>BANKING SWITCH!</span> ⚡</h1>
-        <p class="welcome-sub">Take the 30-Sec Quiz &amp; Buy Back Your Time.<br>No branch queues. Start with RM20 via DuitNow.</p>
+        <p class="welcome-sub">Buy back your time. Switch from the queues and open with RM20 via DuitNow.</p>
 
         <div class="mascot-stage">
-          <img src="./characters.png" alt="Office Worker, Cabin Crew & Grab Rider" class="characters-img" />
+          <img src="./characters.png?v=3" alt="Office Worker, Cabin Crew & Grab Rider" class="characters-img" />
           <div class="mascot-bottom">
             <img src="./penguin.png" alt="Alliance Penguin Mascot" class="penguin-img" />
             <div class="demo-switch">
@@ -440,36 +436,31 @@
       <h2 class="q-title">What's stealing your time &amp; holding your savings back?</h2>
 
       <div class="options-list">
-        <!-- Option A: Office Worker + Queue Ticket Mini-Illustration -->
         <div class="option-card" id="opt-A" onclick="selectOption('A')">
           <div class="opt-left">
             <div class="char-scene scene-office" aria-label="Office Worker with Queue Ticket">
               <div class="char-face av-office"></div>
               <svg class="mini-prop" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                <!-- Queue Ticket -->
                 <rect x="4" y="6" width="21" height="22" rx="3" fill="#FFFFFF" stroke="#141E46" stroke-width="1.8"/>
                 <line x1="8" y1="12" x2="21" y2="12" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="2 2"/>
                 <text x="14.5" y="22" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="8" fill="#EB1F26">Q88</text>
-                <!-- Sweat Drop -->
                 <path d="M27 3 C27 3 30 7 30 8.8 C30 10.3 28.7 11.5 27 11.5 C25.3 11.5 24 10.3 24 8.8 C24 7 27 3 27 3 Z" fill="#38BDF8" stroke="#141E46" stroke-width="1.2"/>
               </svg>
             </div>
             <div>
-              <div class="opt-text-title">Taking leave for endless bank queues 😮‍💨</div>
-              <div class="opt-text-sub">Frustrated Switchers • Clunky legacy apps</div>
+              <div class="opt-text-title">Taking leave for endless bank queues</div>
+              <div class="opt-text-sub">Frustrated Switchers • 25–32 office workers</div>
             </div>
           </div>
           <div class="toggle"></div>
         </div>
 
-        <!-- Option B: Cabin Crew + 4:00 PM Clock Mini-Illustration -->
         <div class="option-card" id="opt-B" onclick="selectOption('B')">
           <div class="opt-left">
             <div class="char-scene scene-batik" aria-label="Cabin Crew with 4 PM Clock">
               <div class="char-face av-batik"></div>
               <svg class="mini-prop" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="16" cy="16" r="13" fill="#FFFFFF" stroke="#141E46" stroke-width="2"/>
-                <!-- Red/Pink 12-to-4 Cut-off Wedge -->
                 <path d="M16 16 L16 4 A12 12 0 0 1 26.4 22 Z" fill="#FECDD3"/>
                 <line x1="16" y1="16" x2="16" y2="8" stroke="#141E46" stroke-width="2.2" stroke-linecap="round"/>
                 <line x1="16" y1="16" x2="22.5" y2="19.5" stroke="#EB1F26" stroke-width="2.2" stroke-linecap="round"/>
@@ -477,14 +468,13 @@
               </svg>
             </div>
             <div>
-              <div class="opt-text-title">Irregular shifts &amp; 4:00 PM branch cut-offs ✈️</div>
-              <div class="opt-text-sub">Off-Hour Openers • Cabin crew &amp; shift staff</div>
+              <div class="opt-text-title">Irregular shifts &amp; 4:00 PM branch cut-offs</div>
+              <div class="opt-text-sub">Off-Hour Openers • 22–32 shift staff</div>
             </div>
           </div>
           <div class="toggle"></div>
         </div>
 
-        <!-- Option C: Grab Rider + Crossed-Out RM250 Mini-Illustration -->
         <div class="option-card" id="opt-C" onclick="selectOption('C')">
           <div class="opt-left">
             <div class="char-scene scene-grab" aria-label="Grab Rider with Crossed-Out RM250">
@@ -492,14 +482,13 @@
               <svg class="mini-prop" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="6" width="28" height="20" rx="4" fill="#FFFFFF" stroke="#141E46" stroke-width="1.8"/>
                 <text x="16" y="19" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="8.5" fill="#141E46">250</text>
-                <!-- Bold Red X -->
                 <line x1="5" y1="8" x2="27" y2="24" stroke="#EB1F26" stroke-width="2.6" stroke-linecap="round"/>
                 <line x1="27" y1="8" x2="5" y2="24" stroke="#EB1F26" stroke-width="2.6" stroke-linecap="round"/>
               </svg>
             </div>
             <div>
-              <div class="opt-text-title">Messy gig cash &amp; high RM250 deposit 🛵</div>
-              <div class="opt-text-sub">Goal-Based Openers • Delivery &amp; gig earners</div>
+              <div class="opt-text-title">Messy gig cash &amp; high RM250 deposit</div>
+              <div class="opt-text-sub">Goal-Based Openers • 22–35 gig earners</div>
             </div>
           </div>
           <div class="toggle"></div>
@@ -528,7 +517,7 @@
         <div class="result-box">
           <div class="res-top">
             <div id="res-badge" class="res-badge">THE SAVE-TIME SWITCHER ⚡</div>
-            <div id="res-product" class="res-product">Alliance SavePlus / SavePlus-i</div>
+            <div id="res-product" class="res-product">Alliance SavePlus Account (3-Step MyKad eKYC Switch)</div>
             <div id="res-headline" class="res-headline">Done Taking Leave Just to Queue? Switch On.</div>
           </div>
 
@@ -536,7 +525,7 @@
           <ul id="res-benefits" class="benefit-list"></ul>
         </div>
 
-        <a class="btn-primary" href="https://www.alliancebank.com.my/" target="_blank" rel="noopener">
+        <a class="btn-primary" href="https://www.alliancebank.com.my/saveplus" target="_blank" rel="noopener">
           Switch On with RM20 🚀
         </a>
         <button class="btn-secondary" onclick="resetQuiz()">← Try Another Switch</button>
@@ -555,35 +544,35 @@
     const results = {
       A: {
         badge: "THE SAVE-TIME SWITCHER ⚡",
-        product: "Alliance SavePlus Account (via allianceonline)",
+        product: "Alliance SavePlus Account (3-Step MyKad eKYC Switch)",
         headline: "Done Taking Leave Just to Queue? Switch On.",
         benefits: [
-          "Paperless MyKad eKYC via allianceonline — zero branch queues or annual leave.",
-          "Start with just RM20 via DuitNow (no RM1,500 payroll hoops or 3-task missions).",
+          "3-step paperless MyKad eKYC via allianceonline — zero branch queues or annual leave.",
+          "Start with RM20 via DuitNow (no RM1,500 payroll hoops or 3-task missions).",
           "1M+ DuitNow QR stores nationwide & transparent 0%–2.75% p.a. tiers.",
           "PIDM protected up to RM250,000 & one-click payment kill-switch."
         ]
       },
       B: {
         badge: "THE OFF-HOUR OPENER ✈️",
-        product: "Alliance SavePlus / SavePlus Account-i",
+        product: "Alliance SavePlus / SavePlus Account-i (After-Hours Card)",
         headline: "Banks Close at 4 PM. Your Schedule Doesn't.",
         benefits: [
-          "Open online beyond 9:30 AM–4:00 PM branch hours (subject to scheduled maintenance).",
-          "Shariah-compliant SavePlus Account-i available right inside allianceonline.",
+          "Online opening beyond 9:30 AM–4:00 PM branch hours (subject to scheduled maintenance windows).",
+          "Shariah-compliant SavePlus Account-i available inside allianceonline.",
           "Activate with RM20 via DuitNow from your existing local CASA/-i.",
           "PIDM protected up to RM250,000 & one-click payment kill-switch."
         ]
       },
       C: {
         badge: "THE GOAL-BASED OPENER 🛵",
-        product: "Alliance SavePlus — Your Clean 2nd Savings Pot",
+        product: "Alliance SavePlus — RM20 2nd Savings Account Card",
         headline: "Keep Daily Gig Earnings Separate with RM20.",
         benefits: [
-          "Skip RM250 incumbent & RM1,000 branch deposits — start with RM20 via DuitNow.",
-          "Ring-fence daily GrabFood / gig payouts cleanly from petrol & meal spending.",
-          "Tap & pay anytime at 1M+ DuitNow QR stores with instant liquidity.",
-          "PIDM protected up to RM250,000 & RM10k MAB fee waiver as savings grow."
+          "Skip RM250–RM1,000 incumbent/branch deposits — start with RM20 via DuitNow.",
+          "Isolate daily gig payouts cleanly from petrol & meal spending.",
+          "Pay at 1M+ DuitNow QR stores with instant liquidity.",
+          "PIDM protected up to RM250,000 & RM10k MAB fee waiver."
         ]
       }
     };
